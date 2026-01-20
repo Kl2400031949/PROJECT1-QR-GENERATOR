@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Custom QR Generator</title>
+    <style>
+        body { font-family: Arial; background: #1545d2; color: #fff; text-align:center; }
+        .container { margin-top:50px; background:rgba(255,255,255,0.1); padding:20px; border-radius:10px; display:inline-block; }
+        input, button { margin:5px; padding:8px; border-radius:5px; border:none; }
+        button { background:#ff9800; color:#fff; cursor:pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🎨 QR Code Generator</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="text" name="link" placeholder="Enter your link" required><br>
+            <input type="text" name="fill_color" placeholder="Fill color"><br>
+            <input type="text" name="back_color" placeholder="Background color"><br>
+            <input type="number" name="box_size" value="10"><br>
+            <input type="number" name="border" value="4"><br>
+            <input type="file" name="logo"><br>
+            <button type="submit">Generate QR</button>
+        </form>
+        <a href="/history" style="color:#ff9800;">📜 View History</a><br>
+        <a href="/logout" style="color:#fff;">Logout</a>
+    </div>
+</body>
+</html>

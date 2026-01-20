@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your QR History</title>
+    <style>
+        body { font-family: Arial; background:#0a4ab0; color:#fff; text-align:center; }
+        .qr-item { background:rgba(255,255,255,0.1); padding:15px; margin:15px auto; border-radius:10px; width:300px; }
+        .qr-item img { margin-top:10px; max-width:200px; border-radius:6px; background:#fff; padding:5px; }
+        a { color:#ff9800; text-decoration:none; margin:10px; display:inline-block; }
+    </style>
+</head>
+<body>
+    <h2>📜 Your QR History</h2>
+    {% if qr_codes %}
+        {% for qr in qr_codes %}
+            <div class="qr-item">
+                <p><strong>Link:</strong> {{ qr.link }}</p>
+                <p><strong>Colors:</strong> {{ qr.fill_color }} on {{ qr.back_color }}</p>
+                <p><strong>Box Size:</strong> {{ qr.box_size }} | <strong>Border:</strong> {{ qr.border }}</p>
+                {% if qr.logo_filename %}
+                    <p><strong>Logo:</strong> {{ qr.logo_filename }}</p>
+                {% endif %}
+                {% if qr.image_filename %}
+                    <img src="{{ url_for('static', filename='qr_codes/' + qr.image_filename) }}" alt="QR Code">
+                    <br>
+                    <a href="{{ url_for('static', filename='qr_codes/' + qr.image_filename) }}" download>⬇️ Download</a>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No QR codes generated yet.</p>
+    {% endif %}
+    <div>
+        <a href="{{ url_for('home') }}">⬅️ Back to Generator</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</body>
+</html>
